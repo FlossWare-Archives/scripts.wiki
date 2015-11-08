@@ -143,7 +143,7 @@ As an example:
 
 Please note, supply the appropriate values to the `rpm-publish.sh` script based upon your [Bintray] (https://bintray.com) account - see the Bintray section below for more information.
 
-## All in One Build
+### All in One Build
 
 You can just lump everything together to pre build, create the rpm and publish like so (using the above as an example):
 
