@@ -88,7 +88,12 @@ distro-add CentOS-7.1-x86_64 /root/distro/iso/CentOS-7-x86_64-Everything-1503-01
 
 ### distro-add-atomic
 
-Adds an Atomic distro.  This function is needed because an Atomic ISO does not quite look like a normal distro - and is almost like a Live CD.  The ```kernel``` and ```initrd.img``` are extracted via ```livecd-iso-to-pxeboot``` as described [here] (https://fedorahosted.org/cobbler/wiki/HowToPxeAnyLiveCd).  Both are then copied to the ```/var/www/cobbler/ks_mirror/[distro name]``` area and a sym link is create from ```/var/www/cobbler/ks_mirror/[distro name]``` to ```/var/www/cobbler/links/[distro name]```.
+Adds an Atomic distro.  This function is needed because an Atomic ISO does not quite look like a normal distro - and is almost like a Live CD:
+* The ```kernel``` and ```initrd.img``` are extracted via ```livecd-iso-to-pxeboot``` as described [here] (https://fedorahosted.org/cobbler/wiki/HowToPxeAnyLiveCd).
+* Both are then copied to the ```/var/www/cobbler/ks_mirror/[distro name]``` area.
+* A sym link is create from ```/var/www/cobbler/ks_mirror/[distro name]``` to ```/var/www/cobbler/links/[distro name]```.
+* The distro is imported and added.
+* The distro's ```ksmeta``` is set to ```tree=http://@@server@@/cblr/links/[distro name]```
 
 #### Example
 
