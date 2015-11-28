@@ -243,3 +243,11 @@ Create an ISO for systems named centos-workstation and rhel-workstation:
 ```bash
 system-create-iso centos-workstation rhel-workstation
 ```
+
+### remove-all
+
+Removes all systems, profiles, repos and distros:
+
+```bash
+remove-all
+```
