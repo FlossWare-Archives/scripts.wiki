@@ -95,5 +95,59 @@ Adds an Atomic distro.  This function is needed because an Atomic ISO does not q
 Assume importing the CentOS-7.1 Atomic ISO ```/root/distro/iso/CentOS-Atomic-Host-7-Installer.iso```:
 
 ```bash
-distro-add CentOS-7.1-Atomic-x86_64 /root/distro/iso/CentOS-Atomic-Host-7-Installer.iso
+distro-add-atomic CentOS-7.1-Atomic-x86_64 /root/distro/iso/CentOS-Atomic-Host-7-Installer.iso
 ```
+
+### distro-add-live
+
+Adds a live distro.  This function is needed because there of special logic to extract the ```kernel``` and ```initrd.img``` are extracted via ```livecd-iso-to-pxeboot``` as described [here] (https://fedorahosted.org/cobbler/wiki/HowToPxeAnyLiveCd).  Both are then copied to the ```/var/www/cobbler/ks_mirror/[distro name]``` area and a sym link is create from ```/var/www/cobbler/ks_mirror/[distro name]``` to ```/var/www/cobbler/links/[distro name]```.  Additionally, ```--kopts``` is set to be ```rootflags=loop !ksdevice !text root=live:/`basename [ISO]` rootfstype=iso9660 !lang```.
+
+**While the import works, you must know the default root password in order to login**
+
+#### Example
+
+Assume importing the Centos 7 Live CD ```/root/distro/iso/CentOS-7-livecd-x86_64.iso```:
+
+```bash
+distro-add-live CentOS-7.1-Live-x86_64 /root/distro/iso/CentOS-7-livecd-x86_64.iso
+```
+
+## Repo Functions
+
+Utility functions for repo manipulation.
+
+### repo-list
+
+List all repos.
+
+#### Example
+
+```bash
+repo-list
+```
+
+### repo-remove
+
+Iterates over a list of repo named and removes them:
+
+```bash
+repo-remove [repo 1] ... [repo N]
+```
+
+#### Example
+
+Remove repos Epel-6 and Epel 7:
+
+```bash
+repo-remove Epel-6 Epel 7
+```
+
+### repo-remove-all
+
+Removes all repos:
+
+```bash
+repo-remove-all
+```
+
+
