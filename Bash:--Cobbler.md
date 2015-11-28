@@ -185,3 +185,61 @@ Removes all profiles:
 ```bash
 profile-remove-all
 ```
+
+## System Functions
+
+Utility functions for system manipulation.
+
+### system-list
+
+Lists all system:
+
+```bash
+system-list
+```
+
+### system-remove
+
+Iterates over a list of system names and removes them:
+
+```bash
+system-remove [system 1] ... [system N]
+```
+
+#### Example
+
+Remove system centos-workstation and rhel-workstation:
+
+```bash
+system-remove centos-workstation rhel-workstation
+```
+
+### system-remove-all
+
+Removes all system:
+
+```bash
+system-remove-all
+```
+
+### system-create-iso
+
+Create an ISO with all systems (passing in no params) or the ones denoted as parameters:
+
+```bash
+system-create-iso
+```
+
+Or
+
+```bash
+system-create-iso [system 1] ... [system N]
+```
+
+#### Examples
+
+Create an ISO for systems named centos-workstation and rhel-workstation:
+
+```bash
+system-create-iso centos-workstation rhel-workstation
+```
