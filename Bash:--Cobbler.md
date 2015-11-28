@@ -105,7 +105,10 @@ distro-add-atomic CentOS-7.1-Atomic-x86_64 /root/distro/iso/CentOS-Atomic-Host-7
 
 ### distro-add-live
 
-Adds a live distro.  This function is needed because there of special logic to extract the ```kernel``` and ```initrd.img``` are extracted via ```livecd-iso-to-pxeboot``` as described [here] (https://fedorahosted.org/cobbler/wiki/HowToPxeAnyLiveCd).  Both are then copied to the ```/var/www/cobbler/ks_mirror/[distro name]``` area and a sym link is create from ```/var/www/cobbler/ks_mirror/[distro name]``` to ```/var/www/cobbler/links/[distro name]```.  Additionally, ```--kopts``` is set to be ```rootflags=loop !ksdevice !text root=live:/`basename [ISO]` rootfstype=iso9660 !lang```.
+Adds a live distro.  This function is needed because there of special logic to importing:
+* Extract the ```kernel``` and ```initrd.img``` are extracted via ```livecd-iso-to-pxeboot``` as described [here] (https://fedorahosted.org/cobbler/wiki/HowToPxeAnyLiveCd).
+* Both are then copied to the ```/var/www/cobbler/ks_mirror/[distro name]``` area and a sym link is create from ```/var/www/cobbler/ks_mirror/[distro name]``` to ```/var/www/cobbler/links/[distro name]```.
+* Set ```--kopts``` to ```rootflags=loop !ksdevice !text root=live:/`basename [ISO]` rootfstype=iso9660 !lang```.
 
 **While the import works, you must know the default root password in order to login**
 
