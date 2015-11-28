@@ -128,7 +128,7 @@ repo-list
 
 ### repo-remove
 
-Iterates over a list of repo named and removes them:
+Iterates over a list of repo names and removes them:
 
 ```bash
 repo-remove [repo 1] ... [repo N]
@@ -150,4 +150,38 @@ Removes all repos:
 repo-remove-all
 ```
 
+## Profile Functions
 
+Utility functions for profile manipulation.
+
+### profile-list
+
+Lists all profiles:
+
+```bash
+profile-list
+```
+
+### profile-remove
+
+Iterates over a list of profile names and removes them:
+
+```bash
+profile-remove [profile 1] ... [profile N]
+```
+
+#### Example
+
+Remove profiles CentOS-7.1-x86_64 and RHEL-7.2_x86-64:
+
+```bash
+profile-remove CentOS-7.1-x86_64 RHEL-7.2_x86-64
+```
+
+### profile-remove-all
+
+Removes all profiles:
+
+```bash
+profile-remove-all
+```
