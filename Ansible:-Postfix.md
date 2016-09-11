@@ -1,4 +1,4 @@
-# Postfix
+# common/postfix
 This role will install/configure [postfix] (http://www.postfix.org) for sending/receiving email.
 The variables denoted below are the same name/values one uses to configure postfix.  However, those are preceded with *postfix_*.
 
