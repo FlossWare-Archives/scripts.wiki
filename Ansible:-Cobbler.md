@@ -4,7 +4,7 @@ This role will setup cobbler, installing and configuring it.  *Please note:  Apa
 ## Variables
 
 ### /etc/cobbler/modules.conf
-The variables defiend below correspond to the sections defined in the modules.conf file and are defaulte to the following values.  We are preceeding each variable to represent those sections with *cobbler_*.
+The variables defiend below correspond to the sections defined in the modules.conf file and are default to the following values.  We are preceeding each variable to represent those sections with *cobbler_*.
 
 * cobbler_authentication = *authn_configfile*
 * cobbler_authorization = *authz_allowall*
