@@ -1,6 +1,6 @@
 # common/autofs
 
-This role will install and setup autofs.  As part of the install, the following packages are installed:
+This [role](https://github.com/FlossWare/scripts/tree/master/ansible/redhat/roles/common/autofs) will install and setup autofs.  As part of the install, the following packages are installed:
 * cifs-utils
 * samba-client
 * nfs-utils
