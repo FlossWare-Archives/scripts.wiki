@@ -1,4 +1,4 @@
-# common/postfix
+# common/email/server/postfix
 This [role](https://github.com/FlossWare/scripts/tree/master/ansible/redhat/roles/common/email/server/postfix) will install/configure [postfix] (http://www.postfix.org) for sending/receiving email.
 The variables denoted below are the same name/values one uses to configure postfix.  However, those are preceded with *postfix_*.
 
