@@ -3,7 +3,7 @@ This role will setup cobbler, installing and configuring it.  *Please note:  Apa
 
 ## Variables
 
-### /etc/cobbler/modules.conf
+### /etc/cobbler/modules.conf.j2
 The variables defiend below correspond to the sections defined in the modules.conf file and are default to the following values.  We are preceeding each variable to represent those sections with *cobbler_*.
 
 * cobbler_authentication = *authn_configfile*
@@ -12,7 +12,7 @@ The variables defiend below correspond to the sections defined in the modules.co
 * cobbler_dhcp = *manage_isc*
 * cobbler_tftpd = *manage_in_tftpd*
 
-### /etc/cobbler/users.digest
+### /etc/cobbler/users.digest.j2
 For the users.digest file,
 * cobbler_htdigest_user - if defined assumes our htdigest user value.
 * cobbler_htdigest_md5 - if defined assumes our htdigest MD5 value.
