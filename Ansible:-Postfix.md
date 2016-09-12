@@ -7,6 +7,7 @@ The variables denoted below are the same name/values one uses to configure postf
 ### Optional
 * postfix_myhostname
 * postfix_mydomain
+* postfix_mydestination 
 
 ### Required
 * postfix_myorigin
