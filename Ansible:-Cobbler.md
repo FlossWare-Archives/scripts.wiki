@@ -1,5 +1,5 @@
 # cloud/cobbler
-This role will setup cobbler, installing and configuring it.  *Please note:  Apache will also be installed.*
+This [role](https://github.com/FlossWare/scripts/tree/master/ansible/redhat/roles/cloud/cobbler) will setup cobbler, installing and configuring it.  *Please note:  Apache will also be installed.*
 
 ## Variables
 
