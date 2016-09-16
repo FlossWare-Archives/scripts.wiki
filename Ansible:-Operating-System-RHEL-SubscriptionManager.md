@@ -3,3 +3,22 @@ This [role](https://github.com/FlossWare/scripts/tree/master/ansible/redhat/role
 
 ## Variables
 None
+
+## Sub Roles
+
+### operatingSystem/rhel/subscriptionManager/register
+This [role](https://github.com/FlossWare/scripts/blob/master/ansible/redhat/roles/operatingSystem/rhel/subscriptionManager/register/defaults/main.yml) will first attempt to unsubscribe and then resubscribe using the Subscription Manager.
+
+#### Variables
+
+##### Required
+* rhel_rhn_user: the RHN user.
+* rhel_rhn_password:  the password.
+
+### operatingSystem/rhel/subscriptionManager/repos
+This [role](https://github.com/FlossWare/scripts/tree/master/ansible/redhat/roles/operatingSystem/rhel/subscriptionManager/repos) will first disable all repos and then enable the ones denoted in the variable ```repos```.
+
+#### Variables
+
+##### Optional
+* repos:  by default this will contain the children ```rhel-7-server-rpms```, ```rhel-7-server-extras-rpms``` and ```rhel-7-server-optional-rpms```.
