@@ -5,7 +5,7 @@ Without a doubt, we discovered writing bash functions was simple - testing them 
 ## How To
 
 ### Asserts
-Asserts allow one to test certain conditions and fail if those conditions are not met (as in exit with a ```1``` as the status code).  Assert function names should resemble the intent.
+Asserts allow one to test certain conditions and fail if those conditions are not met (as in exit with a ```1``` as the status code).  Assert function names will resemble the intent and can be found in the script [test-utils.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-utils.sh).
 
 #### assert-equals
 This function accepts two parameters and ensures those parameters are equal.
@@ -223,9 +223,11 @@ test-file-exists-for-failure() {
 unit-test-should-pass test-file-exists-for-failure
 
 # Will pass
-unit-test-should-pass test-file-exists-for-success
+unit-test-should-fail test-file-exists-for-success
 ```
 
+### Unit Test Suite
+A unit test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
 
 
 
