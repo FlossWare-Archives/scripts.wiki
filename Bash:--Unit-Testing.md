@@ -68,6 +68,25 @@ assert-not-blank "Hello world"
 assert-blank "${foo}"
 ```
 
+#### assert-file-not-exists
+This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
+
+#### Example
+```bash
+# Will pass (exit code 0)
+rm /tmp/foo
+assert-file-not-exists /tmp/foo
+
+# Will fail (exit code 1)
+touch /tmp/foo
+assert-file-not-exists /tmp/foo
+
+# Will fail as the param is blank
+assert-file-not-exists ""
+
+# Pass/fail depends on the values of ${foo}
+assert-file-not-exists "${foo}"
+```
 #### assert-file-exists
 This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
 
@@ -114,25 +133,8 @@ assert-file-exists ""
 assert-file-exists "${foo}"
 ```
 
-#### assert-file-not-exists
-This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
 
-#### Example
-```bash
-# Will pass (exit code 0)
-rm /tmp/foo
-assert-file-not-exists /tmp/foo
 
-# Will fail (exit code 1)
-touch /tmp/foo
-assert-file-not-exists /tmp/foo
-
-# Will fail as the param is blank
-assert-file-not-exists ""
-
-# Pass/fail depends on the values of ${foo}
-assert-file-not-exists "${foo}"
-```
 
 
 ## Covered Code
