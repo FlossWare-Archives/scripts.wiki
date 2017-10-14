@@ -219,11 +219,11 @@ test-file-exists-for-failure() {
     assert-file-exists /tmp/tmp-foo
 }
 
-# Will pass
-unit-test-should-pass test-file-exists-for-success
-
 # Will fail
 unit-test-should-pass test-file-exists-for-failure
+
+# Will pass
+unit-test-should-pass test-file-exists-for-success
 ```
 
 
