@@ -91,6 +91,28 @@ assert-file-exists ""
 assert-file-exists "${foo}"
 ```
 
+#### assert-success
+This function considers all parameters as something to execute and examines the exit code for success (an exit code of ```0``` is success).
+
+#### Example
+```bash
+# Will pass (exit code 0)
+touch /tmp/foo
+assert-file-exists /tmp/foo
+
+# Will fail (exit code 1)
+rm /tmp/foo
+assert-file-exists /tmp/foo
+
+# Will fail as this is a dir
+assert-file-exists /tmp
+
+# Will fail as the param is blank
+assert-file-exists ""
+
+# Pass/fail depends on the values of ${foo}
+assert-file-exists "${foo}"
+```
 
 #### assert-file-not-exists
 This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
