@@ -115,22 +115,28 @@ This function considers all parameters as something to execute and examines the 
 
 #### Example
 ```bash
+myTestFunction {
+    if [ $# -lt 1]
+    then
+        exit 1
+    elif [ -d $1 ]
+    then
+        exit 0
+    fi
+
+    exit 1
+}
+
 # Will pass (exit code 0)
-touch /tmp/foo
-assert-file-exists /tmp/foo
+mkdir /tmp/foo
+assert-sucess myTestFunction /tmp/foo
 
 # Will fail (exit code 1)
-rm /tmp/foo
-assert-file-exists /tmp/foo
+rmdir /tmp/foo
+assert-success myTestFunction /tmp/foo
 
-# Will fail as this is a dir
-assert-file-exists /tmp
-
-# Will fail as the param is blank
-assert-file-exists ""
-
-# Pass/fail depends on the values of ${foo}
-assert-file-exists "${foo}"
+# Will fail (exit code 1)
+assert-success myTestFunction
 ```
 
 
