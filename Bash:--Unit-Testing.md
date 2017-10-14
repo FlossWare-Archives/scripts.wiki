@@ -67,7 +67,6 @@ assert-not-blank "Hello world"
 # Pass/fail depends on the values of ${foo}
 assert-blank "${foo}"
 ```
-
 #### assert-file-not-exists
 This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
 
@@ -139,6 +138,34 @@ assert-success myTestFunction /tmp/foo
 assert-success myTestFunction
 ```
 
+#### assert-failure
+This function considers all parameters as something to execute and examines the exit code for failure (an exit code other than ```0``` is a failure that translates to this function returning success).
+
+#### Example
+```bash
+myTestFunction {
+    if [ $# -lt 1]
+    then
+        exit 1
+    elif [ -d $1 ]
+    then
+        exit 0
+    fi
+
+    exit 1
+}
+
+# Will fail (exit code 1)
+mkdir /tmp/foo
+assert-failure myTestFunction /tmp/foo
+
+# Will pass (exit code o)
+rmdir /tmp/foo
+assert-failure myTestFunction /tmp/foo
+
+# Will pass (exit code 0)
+assert-failure myTestFunction
+```
 
 
 
