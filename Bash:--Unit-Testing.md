@@ -7,20 +7,80 @@ Without a doubt, we discovered writing bash functions was simple - testing them 
 ### Asserts
 Asserts allow one to test certain conditions and fail if those conditions are not met (as in exit with a ```1``` as the status code).  Assert function names should resemble the intent.
 
-#### Example
+#### assert-equals
+This function accepts two parameters and ensures those parameters are equal.
 
+#### Example
 ```bash
+# Will fail (exit code 1)
 assert-equals "foo bar" "alpha beta"
+
+# Will pass (exit code 0)
 assert-equals "theta force" "theta force"
-assert-equals ${foo} ${bar}
+
+# Pass/fail depends on the values of ${foo} and ${bar}
+assert-equals "${foo}" "${bar}"
 ```
 
-#### assert-equals
-
-This function accepts two parameters and ensures those parameters are equals.  
-
 #### assert-not-equals
+This function accepts two parameters and ensures those parameters are not equal.
 
+#### Example
+```bash
+# Will pass (exit code 0)
+assert-not-equals "foo bar" "alpha beta"
+
+# Will fail (exit code 1)
+assert-not-equals "theta force" "theta force"
+
+# Pass/fail depends on the values of ${foo} and ${bar}
+assert-not-equals "${foo}" "${bar}"
+```
+
+#### assert-blank
+This function accepts 1 parameter and ensures it is blank (empty string).
+
+#### Example
+```bash
+# Will pass (exit code 0)
+assert-blank ""
+
+# Will fail (exit code 1)
+assert-blank "      "
+
+# Pass/fail depends on the values of ${foo}
+assert-blank "${foo}"
+```
+
+#### assert-not-blank
+This function accepts 1 parameter and ensures it is not blank (empty string).
+
+#### Example
+```bash
+# Will pass (exit code 0)
+assert-not-blank ""
+
+# Will fail (exit code 1)
+assert-not-blank "    "
+assert-not-blank "Hello world"
+
+# Pass/fail depends on the values of ${foo}
+assert-blank "${foo}"
+
+#### assert-file-exists
+This function accepts 1 parameter and ensures a file exists.  If the parameter is blank, it will fail.
+
+#### Example
+```bash
+# Will pass (exit code 0)
+assert-not-blank ""
+
+# Will fail (exit code 1)
+assert-not-blank "    "
+assert-not-blank "Hello world"
+
+# Pass/fail depends on the values of ${foo}
+assert-blank "${foo}"
 
 ## Covered Code
 
