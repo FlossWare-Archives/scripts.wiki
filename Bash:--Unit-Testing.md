@@ -143,7 +143,7 @@ This function considers all parameters as something to execute and examines the 
 
 #### Example
 ```bash
-myTestFunction {
+myTestFunction() {
     if [ $# -lt 1]
     then
         exit 1
@@ -166,6 +166,66 @@ assert-failure myTestFunction /tmp/foo
 # Will pass (exit code 0)
 assert-failure myTestFunction
 ```
+
+### Unit Tests
+A unit test represents a functional test to prove or disprove something works as designed.  Should your code change, either the unit test needs to continue to pass or the unit test itself may require a change.
+
+#### unit-test-should-pass
+This function performs a unit test and expects the test to succeed with an exit code of ```0```.
+
+##### Example
+```bash
+test-file-exists-for-success() {
+    touch /tmp/tmp-foo
+
+    assert-file-exists /tmp/tmp-foo
+    
+    rm /tmp/tmp-foo
+
+    assert-file-not-exists /tmp/tmp-foo
+}
+
+test-file-exists-for-failure() {
+    rm /tmp/tmp-foo
+
+    assert-file-exists /tmp/tmp-foo
+}
+
+# Will pass
+unit-test-should-pass test-file-exists-for-success
+
+# Will fail
+unit-test-should-pass test-file-exists-for-failure
+```
+
+#### unit-test-should-fail
+This function performs a unit test and expects the test to fail with an exit code of ```1```.
+
+##### Example
+```bash
+test-file-exists-for-success() {
+    touch /tmp/tmp-foo
+
+    assert-file-exists /tmp/tmp-foo
+    
+    rm /tmp/tmp-foo
+
+    assert-file-not-exists /tmp/tmp-foo
+}
+
+test-file-exists-for-failure() {
+    rm /tmp/tmp-foo
+
+    assert-file-exists /tmp/tmp-foo
+}
+
+# Will pass
+unit-test-should-pass test-file-exists-for-success
+
+# Will fail
+unit-test-should-pass test-file-exists-for-failure
+```
+
 
 
 
