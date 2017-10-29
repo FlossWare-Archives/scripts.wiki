@@ -168,7 +168,7 @@ assert-failure myTestFunction
 ```
 
 ### Unit Tests
-A unit test represents a functional test to prove or disprove something works as designed.  Should your code change, either the unit test needs to continue to pass or the unit test itself may require a change.
+A unit test represents a functional test to prove or disprove something works as designed.  Should your code change, either the unit test will continue to pass or the unit test itself may require a change.
 
 #### unit-test-should-pass
 This function performs a unit test and expects the test to succeed with an exit code of ```0```.
