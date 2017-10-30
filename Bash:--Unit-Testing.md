@@ -254,6 +254,16 @@ Using the above ```unit-test-setup()``` example, after each unit test is run, th
 ### Unit Test Suite
 A unit test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
 
+#### test-suite-start
+
+
+### Framework functions
+The functions defined here should not be overridden and perform 
+
+#### unit-test
+This function function 
+
+
 
 
 
