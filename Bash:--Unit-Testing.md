@@ -225,6 +225,7 @@ unit-test-should-pass test-file-exists-for-failure
 # Will pass
 unit-test-should-fail test-file-exists-for-success
 ```
+
 #### unit-test-setup
 There are times when one needs work performed before a unit test is run.  Simply provide a function entitled ```unit-test-setup``` and it will be run before each unit test.
 
@@ -237,6 +238,18 @@ unit-test-setup() {
 ```
 
 This will ensure a temporary directory is created for a user and store the name of the directory created in the variable entitled ```${TEMP_DIR}```.
+
+#### unit-test-teardown
+There are times when one needs work performed after a unit test is run.  Simple provide a function entitled ```unit-test-teardown``` and it will be run after each unit test.
+
+##### Example
+```bash
+unit-test-teardown() {
+    rm -rf ${TEMP_DIR}
+}
+```
+
+Using the above ```unit-test-setup()``` example, after each unit test is run, the created temporary directory will be removed.
 
 ### Unit Test Suite
 A unit test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
