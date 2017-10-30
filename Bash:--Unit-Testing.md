@@ -258,7 +258,7 @@ A unit test suite represents a collection of unit tests that should be executed.
 
 
 ### Framework functions
-The functions defined here should not be overridden and perform 
+The functions defined in this section should not be overridden and perform 
 
 #### unit-test
 This function function 
