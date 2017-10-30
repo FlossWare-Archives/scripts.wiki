@@ -258,10 +258,12 @@ A unit test suite represents a collection of unit tests that should be executed.
 
 
 ### Framework functions
-The functions defined in this section should not be overridden and perform 
+The functions defined in this section should _**not**_ be overridden.
 
 #### unit-test
-This function function 
+This function emits some informational output as a unit test is executing.  Additionally, it calls:
+* ```unit-test-setup```:  executed before a unit test runs.
+* ```unit-test-teardown```: executed after a unit test runs.
 
 
 
