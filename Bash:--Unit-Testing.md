@@ -225,6 +225,8 @@ unit-test-should-pass test-file-exists-for-failure
 # Will pass
 unit-test-should-fail test-file-exists-for-success
 ```
+#### unit-test-setup
+There are times when one needs work performed before a unit test is run.  Simply provide a function entitled ```unit-test-setup``` and it will be run before each unit test.
 
 ### Unit Test Suite
 A unit test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
