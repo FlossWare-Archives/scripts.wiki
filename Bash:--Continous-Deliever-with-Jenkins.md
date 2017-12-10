@@ -2,7 +2,7 @@
 
 ## Configuration
 
-We use [Jenkins](http://jenkins-ci.org) as part of our [Continuous Delivery](http://en.wikipedia.org/wiki/Continuous_delivery) initiative.  There is a "gotcha" you need to recognize:  [Jenkins] http://jenkins-ci.org) not only builds and manages versioned files (like `pom.xml` or a spec file), but it also publishes those changes back to a remote [Git](http://git-scm.com) repository.  Therefore, when building, you need to instruct [Jenkins](http://jenkins-ci.org) to exclude changes from itself.  If you do not, it will rev, build, commit, checkin...repeat - over and over again.  To avoid this, configure [Jenkins](http://jenkins-ci.org) as follows:
+We use [Jenkins](http://jenkins-ci.org) as part of our [Continuous Delivery](http://en.wikipedia.org/wiki/Continuous_delivery) initiative.  There is a "gotcha" you need to recognize:  [Jenkins](http://jenkins-ci.org) not only builds and manages versioned files (like `pom.xml` or a spec file), but it also publishes those changes back to a remote [Git](http://git-scm.com) repository.  Therefore, when building, you need to instruct [Jenkins](http://jenkins-ci.org) to exclude changes from itself.  If you do not, it will rev, build, commit, checkin...repeat - over and over again.  To avoid this, configure [Jenkins](http://jenkins-ci.org) as follows:
 * Install the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin) if not already installed.
 * Click on the Jenkins link (upper left), then "Manage Jenkins" and "Configure System."
 * Navigate to the "Git plugin" section and provide values for "Global Config user.name Value" and "Global Config user.email Value."  We opted to name our user name "jenkins."
