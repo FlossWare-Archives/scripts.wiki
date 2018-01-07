@@ -265,6 +265,14 @@ This function emits some informational output as a unit test is executing.  Addi
 * ```unit-test-setup```:  executed before a unit test runs.
 * ```unit-test-teardown```: executed after a unit test runs.
 
+#### test-suite-start
+This function emits an informational message that testing is executing as well as defines global variables for total failed and passed tests.  Additionally, it calls:
+* ```test-suite-setup```:  executed before a test suite runs.
+
+#### test-suite-end
+This function emits an information message about the number of passed and failed tests and if there are any failures, exits with a status code of 1.  Additionally, it calls:
+* ```test-suite-teardown```: executed after a test suite runs. 
+
 
 
 
