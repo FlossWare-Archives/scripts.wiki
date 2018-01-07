@@ -240,7 +240,7 @@ unit-test-setup() {
 This will ensure a temporary directory is created for a user and store the name of the directory created in the variable entitled ```${TEMP_DIR}```.
 
 #### unit-test-teardown
-There are times when one needs work performed after a unit test is run.  Simple provide a function entitled ```unit-test-teardown``` and it will be run after each unit test.
+There are times when one needs work performed after a unit test is run.  Simply provide a function entitled ```unit-test-teardown``` and it will be run after each unit test.
 
 ##### Example
 ```bash
@@ -251,8 +251,8 @@ unit-test-teardown() {
 
 Using the above ```unit-test-setup()``` example, after each unit test is run, the created temporary directory will be removed.
 
-### Unit Test Suite
-A unit test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
+### Test Suite
+A test suite represents a collection of unit tests that should be executed.  Simply provide a script containing the function ```run-test-suite()``` and pass to the script [test-suite.sh](https://github.com/FlossWare/scripts/blob/master/bash/test-suite.sh).
 
 #### test-suite-start
 
@@ -270,12 +270,8 @@ This function emits an informational message that testing is executing as well a
 * ```test-suite-setup```:  executed before a test suite runs.
 
 #### test-suite-end
-This function emits an information message about the number of passed and failed tests and if there are any failures, exits with a status code of 1.  Additionally, it calls:
+This function emits an information message about the number of passed and failed tests.  If there are any failures, exits with a status code of 1.  Additionally, it calls:
 * ```test-suite-teardown```: executed after a test suite runs. 
-
-
-
-
 
 ## Covered Code
 
